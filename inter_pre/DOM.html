@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>DOM</title>
+  <style>
+    .button-css{
+      background-color: black;
+      color: white;
+      padding: 10px;
+      padding-left: 25px;
+      padding-right: 25px;
+      border-radius: 20px;
+      border: 2px solid;
+    }
+    .js-follow-button{
+      background-color: white;
+      color: red;
+    }
+
+
+
+  </style>
+</head>
+<body>
+  <p>Follow and Unfollow </p>
+  <button onclick="follow()" class="button-docs button-css">Follow</button>
+
+  <P>Shipping Calculator</P>
+
+  <input placeholder="Cost of order" class="cost-input"> 
+
+  <button 
+    onclick="calculations()"
+  >Calculate</button>
+
+  <p class="total-cost"></p>
+
+  <script>
+    function calculations(){
+      const inputelement= document.querySelector('.cost-input');
+
+      let cost = Number(inputelement.value);
+
+      if(cost < 40) {
+        cost = cost + 10;
+      }
+
+      document.querySelector('.total-cost').innerHTML = `$${cost}`;
+    }
+    
+  function follow() {
+   const js = document.querySelector('.button-docs');
+
+    if(js.innerText === 'Follow') {
+      js.innerHTML = 'Followed';
+      js.classList.add('js-follow-button'); //used to create or add a another class to perform inside the html element
+    } else {
+      js.innerHTML = 'Follow';
+      js.classList.remove('js-follow-button'); //used to remove the element performed by the class
+      
+    }
+  }
+  </script>
+</body>
+</html>

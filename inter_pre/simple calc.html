@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <input id="num1" type="number">
+  <input id="num2" type="number">
+  <button id="add">Add</button>
+  <p id="result"></p>
+
+  <script>
+    document.getElementById("add").addEventListener("click", () => {
+    let n1 = Number(document.getElementById("num1").value);
+    let n2 = Number(document.getElementById("num2").value);
+
+    document.getElementById("result").innerText = n1 + n2;
+  });
+  </script>
+</body>
+</html>

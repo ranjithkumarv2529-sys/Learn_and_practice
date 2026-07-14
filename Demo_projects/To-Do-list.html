@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To-Do App</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      display: flex; 
+      justify-content: center; 
+      margin-top: 50px;
+    }
+
+    .todo-box {
+      background: white;
+      padding: 20px;
+      width: 300px;
+      border-radius: 8px;
+    }
+
+    input {
+      width: 70%;
+      padding: 6px;
+    }
+
+    button {
+      padding: 6px 10px;
+      margin-left: 5px;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 15px;
+    }
+
+    li {
+      padding: 6px;
+      background: #eee;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="todo-box">
+    <h3>To-Do List</h3>
+
+    <input type="text" id="taskInput" placeholder="Enter task">
+    <button onclick="addTask()">Add</button>
+
+    <ul id="taskList"></ul>
+  </div>
+
+<script>
+function addTask() {
+  let input = document.getElementById("taskInput");
+  let taskText = input.value;
+
+  if (taskText === "") {
+    alert("Please enter a task");
+    return;
+  }
+
+  let li = document.createElement("li");
+  li.innerHTML = taskText + 
+    "<button onclick='removeTask(this)'>X</button>";
+
+  document.getElementById("taskList").appendChild(li);
+  input.value = "";
+}
+
+function removeTask(btn) {
+  btn.parentElement.remove();
+}
+</script>
+
+</body>
+</html>

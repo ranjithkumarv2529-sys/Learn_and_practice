@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <input id="email" type="text" placeholder="Your E-mail">
+  <button id="submit">Submit</button>
+  <p id="error"></p>
+  
+  <script>
+    document.getElementById("submit").addEventListener("click", function() {
+  let email = document.getElementById("email").value;
+
+  if (!email.includes("@gmail.com")) {
+    document.getElementById("error").innerText = "Invalid Email";
+  } else {
+    document.getElementById("error").innerText = "Valid Email";
+  }
+});
+  </script>
+</body>
+</html>

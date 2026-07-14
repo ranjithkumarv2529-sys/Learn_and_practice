@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sparkly Mouse Trail</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background-color: black;
+           /* // background: #0d001a; */
+            overflow: hidden;
+            /* cursor: none; optional: hides default cursor for cleaner look */
+        }
+        .spark {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 0 8px currentColor;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        document.addEventListener('mousemove', e => {
+            // Create a spark particle
+            const spark = document.createElement('div');
+            spark.classList.add('spark');
+
+            // Position slightly randomized around cursor
+            const offsetX = (Math.random() - 0.5) * 12;
+            const offsetY = (Math.random() - 0.5) * 12;
+            spark.style.left = (e.pageX + offsetX) + 'px';
+            spark.style.top = (e.pageY + offsetY) + 'px';
+
+            // Random glowing color (purple, cyan, pink, blue tones)
+            const hue = 260 + Math.random() * 100; // 260–360° → purples to pinks
+            spark.style.backgroundColor = `hsl(${hue}, 90%, 70%)`;
+            spark.style.color = `hsl(${hue}, 90%, 70%)`; // for the shadow
+
+            // Add to page
+            document.body.appendChild(spark);
+
+            // Animate fade + slight outward movement
+            const duration = 800 + Math.random() * 600; // 0.8–1.4 seconds
+            spark.animate([
+                { transform: 'scale(1) translate(0, 0)', opacity: 0.9 },
+                { transform: `scale(0.3) translate(${offsetX * 3}px, ${offsetY * 3}px)`, opacity: 0 }
+            ], {
+                duration: duration,
+                easing: 'ease-out',
+                fill: 'forwards'
+            });
+
+            // Remove element after animation
+            setTimeout(() => spark.remove(), duration + 100);
+        });
+    </script>
+</body>
+</html>

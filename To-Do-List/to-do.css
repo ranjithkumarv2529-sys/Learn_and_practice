@@ -1,0 +1,34 @@
+body{
+  font-family: arial;
+ 
+}
+.todo-input,
+.js-date{
+  font-size: 15px;
+  padding: 6px;
+}
+.tododiv, 
+.input-elements{
+  display: grid;
+  grid-template-columns: 200px 150px 100px;
+  column-gap: 10px;
+  row-gap: 10px;
+  align-items: center;
+}
+.input-elements{
+  margin-bottom: 10px;
+  align-items: stretch;
+}
+.add-btn{
+  background-color: green;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+.dlt-btn{
+  background-color: darkred;
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+}

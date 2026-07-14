@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Validation</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      margin-top: 50px;
+     
+    }
+
+    .form-box {
+      background: white;
+      padding: 70px;
+      width: 350px;
+      border-radius: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+    }
+
+    button {
+      width: 105%;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-box">
+  <h3>Registration Form</h3>
+
+  <input type="text" id="name" placeholder="Name">
+  <p class="error" id="nameError"></p>
+
+  <input type="email" id="email" placeholder="Email">
+  <p class="error" id="emailError"></p>
+
+  <input type="password" id="password" placeholder="Password">
+  <p class="error" id="passwordError"></p>
+
+  <button onclick="validate()">Submit</button>
+</div>
+
+<script>
+function validate() {
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+
+  // Clear errors
+  document.getElementById("nameError").innerText = "";
+  document.getElementById("emailError").innerText = "";
+  document.getElementById("passwordError").innerText = "";
+
+  let isValid = true;
+
+  if (name === "") {
+    document.getElementById("nameError").innerText = "Name is required";
+    isValid = false;
+  }
+
+  if (email === "") {
+    document.getElementById("emailError").innerText = "Email is required";
+    isValid = false;
+  }
+
+  if (password.length < 6) {
+    document.getElementById("passwordError").innerText =
+      "Password must be at least 6 characters";
+    isValid = false;
+  }
+
+  if (isValid) {
+    alert("Form submitted successfully!");
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Advanced Function
+  </title>
+</head>
+<body>
+  <!-- for event listener -->
+  <!-- <button class="click-btn">Click</button> -->
+  <script>
+
+    // Event listener is used instead of  "onclick"
+    // const inputelement = document.querySelector('.click-btn');
+
+    // const clickevent = () => {
+    //   console.log('Hello');
+    // }
+    // inputelement.addEventListener('click', clickevent);
+
+    // inputelement.removeEventListener('click', clickevent); // used to remove an lister
+
+    // inputelement.addEventListener('click', () => { // Can add multiple event listeners
+    //   console.log('Hello hai');
+    // });
+    
+
+    // /* function without a function name is called " ANONYMOUS FUNCTION " */ 
+    // const function1 = function(){ 
+    //   console.log('HELLO')
+    // };
+    // console.log(function1); 
+
+
+    // // functions stored inside the object
+    // const object1 = {
+    //   num:2, 
+    //   fun: function() {
+    //     console.log("Hello Hai")
+    //   }
+    // };
+    // object1.fun();
+
+
+    // // Pass value into the function
+    // function display(parameter){
+    //   console.log(parameter);
+    // }
+    // display('Hello Everyone!');
+
+
+
+    // // Pass function inyto a function
+    // function run(param){
+    //   param();
+    // }
+    // run(function() {          /* this step is called callback function or claaback */
+    //   console.log('How are you?'); 
+    // });
+
+
+    // //set time out method
+    // setTimeout(function () {
+    //   console.log('Timeout the log')
+    // }, 3000);
+
+
+    // // set interval method - mean ( it will run a code for every 3 seconds)
+    // setInterval(function(){
+    //   console.log('Set a interval')
+    // }, 3000);
+
+    // Another way of looping using " .forEach()"
+    // [
+    //   'Dish washer',
+    //   'washing machine',
+    //   'cooker'
+    // ].forEach(function(value, index){
+    //   if(value === 'cooker'){ // foreach() dont have CONTINUE, so we use RETURN to perform
+    //     return;
+    //   }
+    //   console.log(value);
+    //   console.log(index);
+    // })
+
+    // // Arrow Function
+    // const arrowfunction = () => {
+    //   console.log('Hello bro');
+    // }
+    // arrowfunction();
+
+
+    // // Arrow functions shortcut - 1 
+    // const oneparameter = param => { // when there is only one paramter , the () is optional
+    //   console.log (param + 2);
+    // };
+    // oneparameter(2);
+
+
+    //  // Arrow functions shortcut - 1 
+    //  const oneline = () => 3 + 5; // there ia a arrow, it will automatically return the statement in the right
+    //  console.log(oneline());
+
+
+
+    
+
+    //using " Filter" with the array
+    console.log([2, 90, -88, -2, 0].filter((value, index) => 
+    {
+      // if (value >= 0){
+      //   return true;
+      // }else {
+      //   return false;
+      // }
+
+      return value >= 0; // this is shortend form , which is written above
+    }));
+
+    //using "Map" with the array
+    console.log([2, 2, 5].map((value, index) => { //map is used to transform array into another array
+      return value * 2;
+    }));
+
+    console.log([2, 2, 5].map(value => value * 2)); //SHORTCUT : This code performs same as the above code 
+
+
+
+
+  </script>  
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Elegant Minimal Mouse Trail</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #000; /* Change to your site's background */
+            overflow: hidden;
+            /* cursor: none; Hide default cursor – essential for elegance */
+        }
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none; /* Allows clicks to pass through */
+        }
+    </style>
+</head>
+<body>
+    <canvas id="trailCanvas"></canvas>
+
+    <script>
+        const canvas = document.getElementById('trailCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Full screen canvas
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Trail points and settings
+        const points = [];
+        const maxPoints = 30;           // Trail length (higher = longer tail)
+        const spring = 0.08;            // How quickly it catches up (lower = smoother lag)
+        const friction = 0.92;          // Smoothness of motion
+
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let targetX = mouseX;
+        let targetY = mouseY;
+
+        // Update mouse position
+        document.addEventListener('mousemove', e => {
+            targetX = e.clientX;
+            targetY = e.clientY;
+        });
+
+        // Animation loop
+        function animate() {
+            // Subtle fade for smooth trail
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Update trail: follow mouse with spring physics
+            mouseX += (targetX - mouseX) * spring;
+            mouseY += (targetY - mouseY) * spring;
+
+            // Add current position to trail
+            points.push({ x: mouseX, y: mouseY });
+
+            // Limit trail length
+            if (points.length > maxPoints) {
+                points.shift();
+            }
+
+            // Draw the trail
+            if (points.length > 1) {
+                ctx.lineWidth = 2;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                // Gradient from faint tail to bright tip
+                for (let i = 0; i < points.length - 1; i++) {
+                    const progress = i / (points.length - 1);
+                    const opacity = progress * 0.8; // Fades toward the end (tip is brightest)
+
+                    ctx.strokeStyle = `rgba(180, 220, 255, ${opacity})`; // Soft icy blue glow
+                    // Alternative colors:
+                    // `rgba(255, 255, 255, ${opacity})` → Pure white
+                    // `rgba(200, 160, 255, ${opacity})` → Gentle lavender
+                    // `rgba(255, 200, 100, ${opacity})` → Warm gold
+
+                    ctx.beginPath();
+                    ctx.moveTo(points[i].x, points[i].y);
+                    ctx.lineTo(points[i + 1].x, points[i + 1].y);
+                    ctx.stroke();
+                }
+
+                // Optional: small glow dot at cursor
+                ctx.fillStyle = 'rgba(200, 230, 255, 0.9)';
+                ctx.beginPath();
+                ctx.arc(mouseX, mouseY, 3, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>

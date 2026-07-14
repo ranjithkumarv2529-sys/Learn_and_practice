@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Array and object</title>
+</head>
+<body>
+  <script>
+
+    //ARRAYS
+    /*
+    const myArray = [10,20,30,40,50,60];
+    console.log(myArray);
+    
+    console.log(myArray[0]);
+
+     myArray[1] =300;
+     console.log(myArray);
+
+     [1, 'hai', false, {name: 'moni'} ['r']]
+
+     console.log(Array.isArray(['r']));
+
+     console.log(myArray.length); //find lenght of the array
+
+     myArray.push(287); //use to add value in the end of the array
+     console.log(myArray);
+
+     myArray.splice(0, 2); //remove values from array
+     console.log(myArray); */
+
+
+     //LOOPING THROUGH AN ARRAY
+     /*
+    const items = [ 
+      'Scooters' , 
+      'bike' , 
+      'bus'
+    ];
+
+    for(let details = 0; details < items.length ; details++){
+      const list = items[details];
+      console.log(list);
+    }
+    */
+
+
+    //ACCUMULATOR PATTERN
+    const number = [ 4, 4, 6];
+    let total = 0; // this is called accumulator variable
+
+    for( let i = 0; i < number.length ; i++){
+      const nums = number[i];
+      total += nums;
+    }
+    console.log(total);
+
+    const numberdouble = [];
+
+    for( let i = 0; i < number.length; i++) {
+      const nums = number[i];
+      numberdouble.push(nums*2); //to double the array 
+    }
+    console.log(numberdouble);
+  </script>
+</body>
+</html>
+
+
+
+

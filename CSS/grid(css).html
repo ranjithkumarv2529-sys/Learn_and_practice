@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CSS Grid Example</title>
+  <style>
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); /* 3 equal columns */
+      gap: 10px;
+      padding: 20px;
+    }
+
+    .grid-item {
+      background-color: #4CAF50;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2 style="text-align:center;">CSS Grid Layout</h2>
+
+<div class="grid-container">
+  <div class="grid-item">Box 1</div>
+  <div class="grid-item">Box 2</div>
+  <div class="grid-item">Box 3</div>
+  <div class="grid-item">Box 4</div>
+  <div class="grid-item">Box 5</div>
+  <div class="grid-item">Box 6</div>
+  <div class="grid-item">Box 7</div>
+  <div class="grid-item">Box 8</div>
+</div>
+
+</body>
+</html>

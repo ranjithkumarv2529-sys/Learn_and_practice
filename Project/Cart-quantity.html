@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html >
+<head>
+    <title>Cart-Quatity</title>
+    <style>
+        .b1{
+            cursor: pointer;
+            background-color: lightcoral;
+            border-radius: 5px;
+            border-color: black;
+        }
+    </style>
+</head>
+<body>
+    <p>
+       <strong> Cart Details </strong> 
+    </p>
+    <button class="b1" onclick="
+        console.log(`cart quatity: ${cartQ}`);"> 
+        Show Quantity
+    </button>
+    <button class="b1" onclick="cartQ += 1
+        console.log(`cart quatity: ${cartQ}`);">
+        Add to cart
+    </button>
+    <button class="b1"onclick="cartQ += 2;
+        console.log(`cart quatity: ${cartQ}`);"> 
+        +2
+    </button>
+    <button class="b1"onclick="cartQ += 3;
+        console.log(`cart quatituy: ${cartQ}`);">
+        +3
+    </button>
+    <button class="b1"  onclick=" cartQ = 0;
+        console.log('Cart was reset.');
+        console.log(`cart quatity: ${cartQ}`);">
+        Reset Cart
+    </button>
+    
+    
+    <script>
+        let cartQ = 0;   
+    </script>
+</body>
+</html>

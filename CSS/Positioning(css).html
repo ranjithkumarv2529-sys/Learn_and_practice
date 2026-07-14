@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CSS Positioning</title>
+  <style>
+    body {
+      height: 1500px;
+      font-family: Arial;
+    }
+
+    .box {
+      width: 120px;
+      height: 60px;
+      color: white;
+      text-align: center;
+      line-height: 60px;
+      margin: 10px;
+    }
+
+    /* Static - default positioning */
+    .static {
+      position: static;
+      background: gray;
+    }
+
+    /* Relative */
+    .relative {
+      position: relative;
+      top: 10px;
+      left: 20px;
+      background: green;
+    }
+
+    /* Absolute */
+    .container {
+      position: relative;
+      border: 2px solid black;
+      height: 150px;
+      margin: 20px;
+    }
+
+    .absolute {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: red;
+    }
+
+    /* Fixed - it does not moves while scroll*/
+    .fixed {  
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: blue;
+    }
+
+    /* Sticky - can scroll upto the this sticky*/
+    .sticky {
+      position: sticky;
+      top: 10px;
+      background: purple;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box static">Static</div>
+<div class="box relative">Relative</div>
+
+<div class="container">
+  <div class="box absolute">Absolute</div>
+</div>
+
+<div class="box sticky">Sticky</div>
+
+<div class="box fixed">Fixed</div>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    const objectpra = {
+      name:'shirt',
+      price:'1000',
+      ratings:{
+        stars: 4.8,
+        count:10
+      },
+      fun: function func(){
+        console.log('functions works')
+      }
+    };
+
+    // console.log(objectpra);
+    // console.log(objectpra['ratings']);
+    // console.log(objectpra.ratings.stars);
+
+    // console.log(JSON.stringify(objectpra));
+
+    const js = JSON.stringify(objectpra);
+    console.log(JSON.parse(js));
+
+  </script>
+</body>
+</html>

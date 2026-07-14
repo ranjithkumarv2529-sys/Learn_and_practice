@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HTML Basics Demo</title>
+<style>
+  body {
+    font-family: Arial;
+    margin: 0;
+  }
+
+  header, nav, footer {
+    background: #333;
+    color: white;
+    padding: 10px;
+    text-align: center;
+  }
+
+  nav a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+  }
+
+  section {
+    padding: 20px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+
+  table, th, td {
+    border: 1px solid black;
+  }
+
+  th, td {
+    padding: 8px;
+    text-align: center;
+  }
+
+  input {
+    padding: 6px;
+    margin: 5px 0;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Semantic Tag: Header -->
+<header>
+  <h1>My Website</h1>
+</header>
+
+<!-- Semantic Tag: Navigation -->
+<nav>
+  <a href="#">Home</a>
+  <a href="#">About</a>
+  <a href="#">Contact</a>
+</nav>
+
+<!-- Semantic Tag: Section -->
+<section>
+  <h2>Registration Form</h2>
+
+  <!-- Form with Inputs -->
+  <form>
+    <label>Name:</label><br>
+    <input type="text" placeholder="Enter name"><br>
+
+    <label>Email:</label><br>
+    <input type="email" placeholder="Enter email"><br>
+
+    <label>Gender:</label><br>
+    <input type="radio" name="gender"> Male
+    <input type="radio" name="gender"> Female<br><br>
+
+    <label>Skills:</label><br>
+    <input type="checkbox"> HTML
+    <input type="checkbox"> CSS
+    <input type="checkbox"> JavaScript<br><br>
+
+    <input type="submit" value="Submit">
+  </form>
+</section>
+
+<!-- Semantic Tag: Section -->
+<section>
+  <h2>Student Table</h2>
+
+  <!-- Table -->
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Course</th>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>RK</td>
+      <td>Web Development</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Anu</td>
+      <td>Java</td>
+    </tr>
+  </table>
+</section>
+
+<!-- Semantic Tag: Footer -->
+<footer>
+  <p>© 2025 My Website</p>
+</footer>
+
+</body>
+</html>

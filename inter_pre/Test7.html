@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>test 7</title>
+</head>
+<body>
+  <script>
+    function countingvowels(str){
+      let count = 0;
+      let vowels = "aeiouAEIOU";
+
+      for(let i = 0; i < str.length; i++){
+        if(vowels.includes(str[i])){
+          count++;
+        }
+      }
+      return count;
+    }
+    console.log(countingvowels("Hi I am Rostan Chase"));
+  </script>
+</body>
+</html>

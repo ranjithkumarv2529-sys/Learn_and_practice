@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Form</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      margin-top: 50px;
+    }
+
+    form {
+      background: white;
+      padding: 20px;
+      width: 300px;
+      border-radius: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<form>
+  <h3>Registration Form</h3>
+
+  <!-- Text -->
+  <input type="text" placeholder="Full Name" required>
+
+  <!-- Email -->
+  <input type="email" placeholder="Email" required>
+
+  <!-- Password -->
+  <input type="password" placeholder="Password" required>
+
+  <!-- Radio -->
+  <label>Gender:</label><br>
+  <input type="radio" name="gender"> Male
+  <input type="radio" name="gender"> Female<br><br>
+
+  <!-- Checkbox -->
+  <label>Skills:</label><br>
+  <input type="checkbox"> HTML
+  <input type="checkbox"> CSS
+  <input type="checkbox"> JavaScript<br><br>
+
+  <!-- Select -->
+  <select>
+    <option>Select Country</option>
+    <option>India</option>
+    <option>USA</option>
+  </select>
+
+  <!-- Textarea -->
+  <textarea placeholder="About you"></textarea>
+
+  <!-- Submit -->
+  <button type="submit">Submit</button>
+</form>
+
+</body>
+</html>
